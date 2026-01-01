@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسئلة على مادة القيم والأخلاق 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+   :root {
+    --primary-blue: #2E7D32;    /* أخضر بدلاً من أزرق */
+    --light-blue: #4CAF50;      /* أخضر فاتح */
+    --dark-blue: #1B5E20;       /* أخضر داكن */
+    --beige: #F5F5DC;
+    --light-beige: #FFF8E1;
+    --white: #FFFFFF;
+    --off-white: #FAFAFA;
+    --red: #D32F2F;
+    --light-red: #FF5252;
+    --gray: #5D4037;
+    --light-gray: #D7CCC8;
+    --dark-gray: #3E2723;
+    --shadow: rgba(46, 125, 50, 0.1); /* أخضر مع شفافية */
+}
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+        
+        body {
+            background-color: var(--beige);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: var(--white);
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .timer-container {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            min-width: 250px;
+        }
+        
+        .timer-icon {
+            font-size: 28px;
+        }
+        
+        .timer-text {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .timer {
+            font-size: 32px;
+            font-weight: 700;
+            direction: ltr;
+            font-family: monospace;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 8px;
+            min-width: 140px;
+            text-align: center;
+        }
+        
+        .start-btn {
+            background-color: var(--light-beige);
+            color: var(--dark-blue);
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .start-btn:hover {
+            background-color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Progress Section */
+        .progress-section {
+            padding: 20px 30px;
+            background-color: var(--light-beige);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 12px;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--light-blue) 0%, var(--primary-blue) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 18px;
+            white-space: nowrap;
+        }
+        
+        /* Main Content - All Questions */
+        main {
+            padding: 30px;
+            background-color: var(--off-white);
+        }
+        
+        .questions-container {
+            margin-bottom: 40px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .questions-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .questions-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .questions-container::-webkit-scrollbar-thumb {
+            background: var(--light-blue);
+            border-radius: 4px;
+        }
+        
+        .question-item {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background-color: var(--primary-blue);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 3px 5px rgba(30, 136, 229, 0.3);
+        }
+        
+        .question-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            flex-grow: 1;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--gray);
+            line-height: 1.6;
+            padding-right: 10px;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option {
+            background-color: var(--off-white);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-blue);
+            background-color: rgba(66, 165, 245, 0.05);
+        }
+        
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--white);
+            border-radius: 50%;
+            font-weight: 700;
+            color: var(--gray);
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .option.correct {
+            background-color: rgba(30, 136, 229, 0.1);
+            border-color: var(--primary-blue);
+        }
+        
+        .option.correct .option-letter {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .option.incorrect {
+            background-color: rgba(211, 47, 47, 0.1);
+            border-color: var(--red);
+        }
+        
+        .option.incorrect .option-letter {
+            background-color: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+        
+        .option.selected:not(.correct):not(.incorrect) {
+            border-color: var(--primary-blue);
+            background-color: rgba(30, 136, 229, 0.05);
+        }
+        
+        .option.selected:not(.correct):not(.incorrect) .option-letter {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        /* Statistics Section */
+        .stats-section {
+            background-color: var(--light-beige);
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--light-gray);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stats-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-correct .stat-value {
+            color: var(--primary-blue);
+        }
+        
+        .stat-incorrect .stat-value {
+            color: var(--red);
+        }
+        
+        .stat-remaining .stat-value {
+            color: var(--primary-blue);
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Result Section */
+        .result-section {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: rgba(30, 136, 229, 0.05);
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .result-title {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .result-score {
+            font-size: 60px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .result-details {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+        
+        .result-time {
+            font-size: 18px;
+            background-color: var(--light-beige);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: var(--white);
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        .signature {
+            font-family: 'Noto Sans Arabic', cursive;
+            font-size: 22px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>أسئلة على مادة القيم والأخلاق 2</h1>
+                    <div class="subtitle">وحدة "التنمية المستدامة والمسؤولية المجتمعية" - اختبار شامل</div>
+                </div>
+                <div class="timer-container">
+                    <div class="timer-icon">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div>
+                        <div class="timer-text">الوقت المستغرق</div>
+                        <div class="timer" id="timer">00:00:00</div>
+                    </div>
+                </div>
+            </div>
+            <button class="start-btn" id="start-btn">
+                <i class="fas fa-play"></i>
+                <span>بدء الامتحان</span>
+            </button>
+        </header>
+        
+        <section class="progress-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text" id="progress-text">0% مكتمل</div>
+            </div>
+        </section>
+        
+        <main>
+            <div class="questions-container" id="questions-container">
+                <!-- All questions will be generated here by JavaScript -->
+            </div>
+            
+            <div class="stats-section">
+                <div class="stats-title">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>إحصائيات الاختبار</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box stat-correct">
+                        <div class="stat-value" id="correct-count">0</div>
+                        <div class="stat-label">إجابة صحيحة</div>
+                    </div>
+                    <div class="stat-box stat-incorrect">
+                        <div class="stat-value" id="incorrect-count">0</div>
+                        <div class="stat-label">إجابة خاطئة</div>
+                    </div>
+                    <div class="stat-box stat-remaining">
+                        <div class="stat-value" id="remaining-count">100</div>
+                        <div class="stat-label">أسئلة متبقية</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-section" id="result-section">
+                <div class="result-title">نتيجة الاختبار</div>
+                <div class="result-score" id="final-score">0%</div>
+                <div class="result-details" id="result-details"></div>
+                <div class="result-time" id="result-time"></div>
+                <button class="restart-btn" id="restart-btn">
+                    <i class="fas fa-redo"></i>
+                    <span>إعادة الاختبار</span>
+                </button>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="footer-text">تم تصميم الموقع بواسطة</div>
+            <div class="signature">ماسه المحاسنة</div>
+        </footer>
+    </div>
+
+    <script>
+        // Questions data - 100 questions for وحدة "التنمية المستدامة والمسؤولية المجتمعية"
+        const questionsData = [
+            {
+                id: 1,
+                question: "ما هو التعريف المقترح للعمل التطوعي كما ورد في الوحدة؟",
+                options: [
+                    "نشاط مدفوع الأجر لخدمة المجتمع",
+                    "تخصيص جزء من الوقت والجهد لعمل معين دون مقابل مادي",
+                    "عمل إجباري تفرضه الدولة على الأفراد",
+                    "نشاط رياضي أو ترفيهي فقط"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 2,
+                question: "ما إحدى فوائد العمل التطوعي على الفرد؟",
+                options: [
+                    "زيادة الدخل المادي",
+                    "الشعور بالراحة النفسية والتقدير الذاتي",
+                    "تجنب الالتزامات الاجتماعية",
+                    "الحصول على شهادات رسمية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 3,
+                question: "في سيناريو قيس، ما المهارة التي استخدمها في التطوع؟",
+                options: [
+                    "البرمجة",
+                    "النجارة",
+                    "التدريس",
+                    "التمريض"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 4,
+                question: "لماذا شعرت ليلى بالمسؤولية تجاه الطلبة في السيناريو الثاني؟",
+                options: [
+                    "لأنها تلقت أجراً مادياً",
+                    "لأنها حصلت على علامة عالية في اللغة الإنجليزية",
+                    "لأنها كانت تعرفهم شخصياً",
+                    "لأن الجامعة طلبت منها ذلك"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 5,
+                question: "ما إحدى الأفكار المغلوطة عن العمل التطوعي التي ناقشتها الوحدة؟",
+                options: [
+                    "أنه يتطلب وجود فائض من الوقت",
+                    "أنه يعود فقط بالنفع المادي",
+                    "أنه إجباري في الجامعات",
+                    "أنه مخصص للكبار فقط"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 6,
+                question: "ما الدافع الديني للعمل التطوعي كما ذُكر؟",
+                options: [
+                    "تحقيق الشهرة",
+                    "نيل الأجر والثواب من الله",
+                    "الحصول على ترقيات وظيفية",
+                    "الهروب من الروتين"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 7,
+                question: "ما إحدى فوائد العمل التطوعي للطالب الجامعي؟",
+                options: [
+                    "زيادة الأعباء الدراسية",
+                    "اكتساب مهارات التواصل",
+                    "تأجيل التخرج",
+                    "التقليل من الأنشطة الاجتماعية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 8,
+                question: "كيف يمكن اختيار العمل التطوعي المناسب؟",
+                options: [
+                    "بتحديد المهارات التي أمتلكها",
+                    "بانتظار توجيه الأهل",
+                    "بتقليد الأصدقاء فقط",
+                    "بالتركيز على الأعمال المدفوعة فقط"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 9,
+                question: "ما إحدى معوقات العمل التطوعي وفق دراسة في جامعة البتراء؟",
+                options: [
+                    "توفر الدعم المالي الكافي",
+                    "كثرة التعقيدات البيروقراطية",
+                    "سهولة الوصول للمنظمات",
+                    "التشجيع المستمر من الأسرة"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 10,
+                question: "ما أحد مجالات العمل التطوعي المحلي للطالب الجامعي؟",
+                options: [
+                    "الاستثمار في البورصة",
+                    "تنظيم نشاطات ثقافية",
+                    "العمل في شركات خاصة",
+                    "السفر للخارج"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 11,
+                question: "متى بدأ مفهوم التنمية المستدامة يظهر في الأدبيات الدولية؟",
+                options: [
+                    "في الخمسينيات",
+                    "في الثمانينيات",
+                    "في التسعينيات",
+                    "في الألفينات"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 12,
+                question: "ما البعد الاقتصادي للتنمية المستدامة في الدول النامية؟",
+                options: [
+                    "خفض استهلاك الطاقة",
+                    "توظيف الموارد لرفع مستوى المعيشة",
+                    "تقليل الاستثمارات",
+                    "زيادة الاعتماد على الواردات"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 13,
+                question: "كم عدد أهداف التنمية المستدامة التي اعتمدتها الأمم المتحدة؟",
+                options: [
+                    "10 أهداف",
+                    "17 هدفاً",
+                    "20 هدفاً",
+                    "25 هدفاً"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 14,
+                question: "ما الهدف الأول من أهداف التنمية المستدامة؟",
+                options: [
+                    "التعليم الجيد",
+                    "القضاء على الفقر",
+                    "المساواة بين الجنسين",
+                    "العمل المناخي"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 15,
+                question: "في قصة عبدالله صاحب مبادرة 'أحلام من الكرتون'، أي هدف حقق؟",
+                options: [
+                    "الطاقة النظيفة",
+                    "القضاء على الفقر",
+                    "السلام والعدالة",
+                    "الحد من عدم المساواة"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 16,
+                question: "ما الهدف الذي لامسته قصة غادة (اللاجئة السورية)؟",
+                options: [
+                    "القضاء التام على الجوع",
+                    "الصناعة والابتكار",
+                    "الحياة تحت الماء",
+                    "الحد من الفقر فقط"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 17,
+                question: "ما الهدف الثالث من أهداف التنمية المستدامة؟",
+                options: [
+                    "الصحة الجيدة والرفاه",
+                    "التعليم الجيد",
+                    "المياه النظيفة",
+                    "العمل اللائق"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 18,
+                question: "في قصة القابلة أموز، أي هدف تم تحقيقه؟",
+                options: [
+                    "التعليم الجيد",
+                    "المساواة بين الجنسين",
+                    "الصحة الجيدة والرفاه",
+                    "العمل المناخي"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 19,
+                question: "ما الهدف الذي يدعو إلى ضمان التعليم الجيد المنصف والشامل؟",
+                options: [
+                    "الهدف 4",
+                    "الهدف 5",
+                    "الهدف 6",
+                    "الهدف 7"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 20,
+                question: "ما الهدف الذي يركز على المساواة بين الجنسين؟",
+                options: [
+                    "الهدف 5",
+                    "الهدف 6",
+                    "الهدف 7",
+                    "الهدف 8"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 21,
+                question: "في قصة وردة (صيانة المنازل)، أي هدف حققته؟",
+                options: [
+                    "الحد من أوجه عدم المساواة",
+                    "الحياة في البر",
+                    "العمل المناخي فقط",
+                    "الصناعة والابتكار"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 22,
+                question: "ما الهدف السادس من أهداف التنمية المستدامة؟",
+                options: [
+                    "المياه النظيفة والنظافة الصحية",
+                    "الطاقة النظيفة",
+                    "العمل اللائق",
+                    "الاستهلاك المسؤول"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 23,
+                question: "ما الهدف السابع؟",
+                options: [
+                    "طاقة نظيفة وبأسعار معقولة",
+                    "صناعة وابتكار",
+                    "مدن مستدامة",
+                    "شراكات لتحقيق الأهداف"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 24,
+                question: "ما الهدف الذي يركز على العمل اللائق ونمو الاقتصاد؟",
+                options: [
+                    "الهدف 8",
+                    "الهدف 9",
+                    "الهدف 10",
+                    "الهدف 11"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 25,
+                question: "في قصة فاطمة (مشروع مداد)، أي هدف تحقق؟",
+                options: [
+                    "العمل اللائق",
+                    "القضاء على الفقر فقط",
+                    "الحياة تحت الماء",
+                    "السلام والعدالة"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 26,
+                question: "ما الهدف التاسع؟",
+                options: [
+                    "الصناعة والابتكار والهياكل الأساسية",
+                    "الحد من عدم المساواة",
+                    "الاستهلاك المسؤول",
+                    "العمل المناخي"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 27,
+                question: "ما الهدف العاشر؟",
+                options: [
+                    "الحد من أوجه عدم المساواة",
+                    "مدن مستدامة",
+                    "الاستهلاك المسؤول",
+                    "الحياة تحت الماء"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 28,
+                question: "ما الهدف الحادي عشر؟",
+                options: [
+                    "مدن ومجتمعات محلية مستدامة",
+                    "الاستهلاك المسؤول",
+                    "العمل المناخي",
+                    "الحياة في البر"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 29,
+                question: "ما الهدف الثاني عشر؟",
+                options: [
+                    "الاستهلاك والإنتاج المسؤولان",
+                    "العمل المناخي",
+                    "الحياة تحت الماء",
+                    "السلام والعدالة"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 30,
+                question: "ما الهدف الثالث عشر؟",
+                options: [
+                    "العمل المناخي",
+                    "الحياة تحت الماء",
+                    "السلام والعدالة",
+                    "عقد الشراكات"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 31,
+                question: "ما الهدف الرابع عشر؟",
+                options: [
+                    "الحياة تحت الماء",
+                    "الحياة في البر",
+                    "السلام والعدالة",
+                    "عقد الشراكات"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 32,
+                question: "ما الهدف الخامس عشر؟",
+                options: [
+                    "الحياة في البر",
+                    "السلام والعدالة",
+                    "عقد الشراكات",
+                    "العمل المناخي"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 33,
+                question: "ما الهدف السادس عشر؟",
+                options: [
+                    "السلام والعدالة والمؤسسات القوية",
+                    "عقد الشراكات",
+                    "الصناعة والابتكار",
+                    "الحد من عدم المساواة"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 34,
+                question: "ما الهدف السابع عشر؟",
+                options: [
+                    "عقد الشراكات لتحقيق الأهداف",
+                    "العمل المناخي",
+                    "المياه النظيفة",
+                    "التعليم الجيد"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 35,
+                question: "في قصة المهندسة آلا (إعادة تدوير القشور)، أي هدف لم يذكر؟",
+                options: [
+                    "القضاء على الفقر",
+                    "القضاء على الجوع",
+                    "الصحة الجيدة",
+                    "الحد من الفساد"
+                ],
+                correctAnswer: 3
+            },
+            {
+                id: 36,
+                question: "ما المفهوم الحديث للمسؤولية الاجتماعية؟",
+                options: [
+                    "تحقيق الأرباح فقط",
+                    "التزام المؤسسة تجاه المجتمع يتجاوز تحقيق الأرباح",
+                    "التركيز على البيئة الداخلية فقط",
+                    "تجاهل الأثر البيئي"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 37,
+                question: "ما إحدى الركائز الثلاث التي أشار إليها الأمين العام للأمم المتحدة في 1999؟",
+                options: [
+                    "الإعلان العالمي لحقوق الإنسان",
+                    "اتفاقية التجارة العالمية",
+                    "بروتوكول التعليم الدولي",
+                    "ميثاق الطاقة النووية"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 38,
+                question: "ما إحدى المشاكل التي ظهرت في المجتمعات الرأسمالية وأدت للمطالبة بالمسؤولية الاجتماعية؟",
+                options: [
+                    "زيادة الشفافية",
+                    "تحسين جودة المنتجات",
+                    "إلحاق الضرر بالمستهلك",
+                    "ارتفاع الأجور"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 39,
+                question: "ما إحدى نتائج النموذج التنموي التقليدي على البيئة؟",
+                options: [
+                    "زيادة التنوع البيئي",
+                    "تراجع الغابات المدارية",
+                    "تحسين جودة الهواء",
+                    "نقصان استهلاك الموارد"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 40,
+                question: "ما معنى المسؤولية الاجتماعية للشركات (CSR) وفق النص؟",
+                options: [
+                    "إلزام حكومي صارم",
+                    "اختيار طوعي لتحسين الأثر المجتمعي والبيئي",
+                    "نشاط دعائي فقط",
+                    "تركيز على الربح قصير الأجل"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 41,
+                question: "ما نوع المسؤولية الذي يتحمله الشخص إذا تسبب بضرر مادي للآخرين؟",
+                options: [
+                    "المسؤولية الأخلاقية",
+                    "المسؤولية الجنائية",
+                    "المسؤولية المدنية",
+                    "المسؤولية الدينية"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 42,
+                question: "ما نوع المسؤولية الذي يعتمد على حرية الإرادة والقيم الأخلاقية؟",
+                options: [
+                    "المسؤولية المدنية",
+                    "المسؤولية الجنائية",
+                    "المسؤولية الأخلاقية",
+                    "المسؤولية القانونية"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 43,
+                question: "ما إحدى دوافع الشركات لتبني برامج المسؤولية الاجتماعية؟",
+                options: [
+                    "اكتساب ثقة الجمهور",
+                    "تقليل عدد الموظفين",
+                    "تجنب الابتكار",
+                    "زيادة التعقيد البيروقراطي"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 44,
+                question: "ما إحدى فوائد المسؤولية الاجتماعية للمجتمع؟",
+                options: [
+                    "زيادة الفقر",
+                    "تعزيز التماسك الاجتماعي",
+                    "تقليل الخدمات",
+                    "الحد من المشاركة"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 45,
+                question: "متى ظهر مصطلح 'منظمة غير حكومية' بشكل رسمي؟",
+                options: [
+                    "مع تأسيس الأمم المتحدة 1945",
+                    "بعد الحرب العالمية الأولى",
+                    "في القرن التاسع عشر",
+                    "في التسعينيات"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 46,
+                question: "ما مثال على منظمة غير حكومية دولية؟",
+                options: [
+                    "البنك الدولي",
+                    "صندوق النقد الدولي",
+                    "جمعية الصليب الأحمر",
+                    "منظمة التجارة العالمية"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 47,
+                question: "ما المرحلة الأولى في تطور عمل المنظمات غير الحكومية؟",
+                options: [
+                    "التأثير في السياسات",
+                    "العمل التطوعي والإغاثي",
+                    "التنمية المحلية",
+                    "الاحتراف المؤسسي"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 48,
+                question: "ما إحدى أغراض المنظمات غير الحكومية؟",
+                options: [
+                    "تحقيق أرباح مالية ضخمة",
+                    "تحسين البيئة الطبيعية",
+                    "فرض قوانين جديدة",
+                    "استبدال الحكومات"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 49,
+                question: "ما أثر الأعمال التطوعية على المتطوعين وفق الدراسات؟",
+                options: [
+                    "زيادة العزلة الاجتماعية",
+                    "تعزيز السعادة والرضا",
+                    "ارتفاع مستوى التوتر",
+                    "انخفاض الثقة بالنفس"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 50,
+                question: "ما التحدي الذي قد يواجه المتطوعين في الكوارث؟",
+                options: [
+                    "قلة الفرص",
+                    "الضغوط النفسية",
+                    "زيادة الأجور",
+                    "نقص التقدير"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 51,
+                question: "كيف يُفهم المجتمع المدني في الدراسات الحديثة؟",
+                options: [
+                    "كيان منفصل عن النظم السياسية",
+                    "مصدر متكامل مع النظم السياسية والاقتصادية",
+                    "بديل عن الدولة",
+                    "مؤسسة ربحية بحتة"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 52,
+                question: "ما الركيزة الفكرية لمسؤولية منظمات المجتمع المدني؟",
+                options: [
+                    "تحقيق الربح فقط",
+                    "التكامل بين أهداف المنظمات والمجتمع",
+                    "العزلة عن المجتمع",
+                    "معارضة الحكومة دائمًا"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 53,
+                question: "ما إحدى مرتكزات عمل منظمات المجتمع المدني؟",
+                options: [
+                    "القوانين والتشريعات",
+                    "تجاهل القيم الأخلاقية",
+                    "السرية التامة",
+                    "الربح المادي"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 54,
+                question: "من أين نشأت فكرة المجتمع المدني الحديث؟",
+                options: [
+                    "من التجربة الآسيوية",
+                    "من التجربة الأوروبية في القرن السابع عشر",
+                    "من الحضارة الإسلامية",
+                    "من أمريكا اللاتينية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 55,
+                question: "كيف تُعرَّف منظمات المجتمع المدني؟",
+                options: [
+                    "شبكة من المنظمات الحكومية فقط",
+                    "شبكة تضم منظمات غير حكومية وغير ربحية",
+                    "شركات تجارية تهدف للربح",
+                    "أقسام حكومية رسمية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 56,
+                question: "ما إحدى فئات المجتمع المدني المذكورة؟",
+                options: [
+                    "الشركات متعددة الجنسيات",
+                    "النقابات العمالية",
+                    "الأحزاب الحاكمة",
+                    "الجيوش النظامية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 57,
+                question: "ما طبيعة العلاقة المثالية بين الدولة والمجتمع المدني؟",
+                options: [
+                    "صراع دائم",
+                    "استقلال تام",
+                    "شراكة وتكامل",
+                    "تبعية كاملة"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 58,
+                question: "كيف تحولت المسؤولية الاجتماعية في العالم العربي؟",
+                options: [
+                    "من الإحسان إلى الاستراتيجية الشاملة",
+                    "من التنمية إلى الإغاثة",
+                    "من الربحية إلى الخسارة",
+                    "من الشفافية إلى السرية"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 59,
+                question: "ما إحدى خصائص 'المأسسة' في المسؤولية الاجتماعية؟",
+                options: [
+                    "العشوائية",
+                    "التخطيط المسبق",
+                    "التركيز على الأنشطة المؤقتة فقط",
+                    "غياب المساءلة"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 60,
+                question: "ما دور الحكومة في تعزيز المسؤولية الاجتماعية؟",
+                options: [
+                    "منع القطاع الخاص من المشاركة",
+                    "تبني سياسات تشجع الشراكة",
+                    "إلغاء دور المجتمع المدني",
+                    "التركيز على الربح فقط"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 61,
+                question: "لماذا تعتبر مشاركة القطاع الخاص مهمة للتنمية المستدامة؟",
+                options: [
+                    "لأنه يقلل من فرص العمل",
+                    "لأنه يوفر موارد مالية وتقنية",
+                    "لأنه يزيد الاعتماد على الحكومة",
+                    "لأنه يحد من الابتكار"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 62,
+                question: "ما دور مؤسسات المجتمع المدني في التنمية؟",
+                options: [
+                    "استبدال الحكومة بالكامل",
+                    "تنفيذ برامج تمكين وتحسين معيشة",
+                    "تحقيق أرباح ضخمة",
+                    "فرض قوانين دولية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 63,
+                question: "ما الذي يعززه التعاون بين الحكومة والمجتمع المدني؟",
+                options: [
+                    "العزلة الاجتماعية",
+                    "تحقيق أهداف التنمية المستدامة",
+                    "زيادة البيروقراطية",
+                    "تقليل الشفافية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 64,
+                question: "كيف تطور دور المنظمات غير الحكومية حديثاً؟",
+                options: [
+                    "أصبحت تسعى للتأثير في السياسات",
+                    "اقتصرت على الإغاثة فقط",
+                    "تحولت إلى أحزاب سياسية",
+                    "ركزت على التجارة الدولية"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 65,
+                question: "ما الهدف من تمويل المنظمات غير الحكومية من قبل الدول الغربية؟",
+                options: [
+                    "دعم الفساد الحكومي",
+                    "تحقيق أرباح سريعة",
+                    "تعزيز الاستقلالية والضغط لتحقيق أهداف",
+                    "إضعاف المجتمع المدني"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 66,
+                question: "ما الغاية الرابعة من الخطة الاستراتيجية للجامعة الأردنية المذكورة؟",
+                options: [
+                    "تميز أكاديمي",
+                    "بحث علمي رائد",
+                    "دور مجتمعي فعال",
+                    "إدارة مستدامة"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 67,
+                question: "في النشاط المقترح، ماذا يتم في 'العصف الذهني'؟",
+                options: [
+                    "مناقشة القوانين الدولية",
+                    "اقتراح أمثلة لأعمال تطوعية",
+                    "انتقاد العمل التطوعي",
+                    "تحليل البيانات المالية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 68,
+                question: "ما أحد الأقوال التي يمكن البحث عنها في نشاط الإنترنت المقترح؟",
+                options: [
+                    "أقوال عن الربح المالي",
+                    "اقتباسات عن العمل التطوعي",
+                    "نصوص قانونية",
+                    "شروط العقود"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 69,
+                question: "ما الهدف من عمل 'بوستر' في الأنشطة المقترحة؟",
+                options: [
+                    "الدعاية التجارية",
+                    "التوعية عن العمل التطوعي",
+                    "انتقاد الجامعة",
+                    "تعزيز المنافسة السلبية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 70,
+                question: "كيف يقترن العمل التطوعي وفق النشاط؟",
+                options: [
+                    "بالربح المادي",
+                    "بالمبادرة لفعل الخير",
+                    "بالإجبار القانوني",
+                    "بالعزلة الاجتماعية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 71,
+                question: "ما إحدى المؤسسات المذكورة في قائمة فرص التطوع داخل الأردن؟",
+                options: [
+                    "بنك الأردن المركزي",
+                    "صندوق الملك عبدالله الثاني للتنمية",
+                    "وزارة الدفاع",
+                    "مجلس النواب"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 72,
+                question: "ما رقم هاتف متطوع الأردن (د. معتصم مسالمة)؟",
+                options: [
+                    "009626555000",
+                    "00962799400850",
+                    "0096265300460",
+                    "0096264612554"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 73,
+                question: "ما الموقع الإلكتروني لمتحف الأطفال الأردني حسب القائمة؟",
+                options: [
+                    "http://www.jordanmuseum.jo",
+                    "http://www.cmj.jo",
+                    "http://www.unhcr.org",
+                    "http://www.nchr.org.jo"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 74,
+                question: "ما اسم المؤسسة التي تدير 'باب الخير للعمل التطوعي'؟",
+                options: [
+                    "وزارة الشباب",
+                    "مؤسسة غير معروفة",
+                    "جمعية خيرية",
+                    "مذكور باسم 'باب الخير' فقط"
+                ],
+                correctAnswer: 3
+            },
+            {
+                id: 75,
+                question: "ما الهاتف المذكور للهيئة الخيرية الهاشمية؟",
+                options: [
+                    "0096264612554",
+                    "009625604701",
+                    "00832732370",
+                    "0096264682954"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 76,
+                question: "ما المشروع الذي شاركت فيه فاطمة مع اليونسكو ومنظمة العمل الدولية؟",
+                options: [
+                    "مشروع مداد",
+                    "مشروع واحة",
+                    "مشروع مكاني",
+                    "مشروع إنجاز"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 77,
+                question: "ما اسم المبادرة التي أطلقتها اليونسكو في إربد؟",
+                options: [
+                    "توثيق التراث الثقافي المادي",
+                    "جرد التراث الثقافي غير المادي",
+                    "بناء المساكن",
+                    "تدريب المعلمين"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 78,
+                question: "ما المادة التي استفاد منها عبدالله (أحلام من الكرتون) لصنع ألعابه؟",
+                options: [
+                    "البلاستيك",
+                    "الورق المقوى",
+                    "المعدن",
+                    "الزجاج"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 79,
+                question: "ما اسم البرنامج الذي دربت فيه أموز (القابلة)؟",
+                options: [
+                    "برنامج الأمم المتحدة للسكان",
+                    "برنامج الأغذية العالمي",
+                    "برنامج اللاجئين",
+                    "برنامج اليونيسف"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 80,
+                question: "ما الجائزة التي فازت بها وردة (صيانة المنازل)؟",
+                options: [
+                    "جائزة نوبل",
+                    "جائزة Women Stop Hunger",
+                    "جائزة لوريال",
+                    "جائزة الملك عبدالله الثاني"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 81,
+                question: "ما المشروع الذي قام به طلاب الجامعة الأردنية لإعادة التدوير؟",
+                options: [
+                    "جمع البلاستيك",
+                    "إعادة تدوير الورق",
+                    "تدوير المعادن",
+                    "تحويل النفايات إلى طاقة"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 82,
+                question: "ما اسم المركز الذي انضمت إليه سلام العلوي؟",
+                options: [
+                    "مركز الواحة",
+                    "مركز مكاني",
+                    "مركز الزعتري",
+                    "مركز الأمومة"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 83,
+                question: "ما المادة التي طورتها المهندسة آلا من قشور الفاكهة؟",
+                options: [
+                    "سماد طبيعي",
+                    "بوليمر كيميائي",
+                    "وقود حيوي",
+                    "مادة بناء"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 84,
+                question: "في قصة نجوى نجداوي (شرطة الأمم المتحدة)، أين خدمت؟",
+                options: [
+                    "لبنان",
+                    "قبرص",
+                    "السودان",
+                    "اليمن"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 85,
+                question: "ما اسم منصة البودكاست المذكورة في النص؟",
+                options: [
+                    "صوت",
+                    "يوتيوب",
+                    "سبوتيفاي",
+                    "راديو"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 86,
+                question: "إذا قام طالب بتدريس طلبة محتاجين دون مقابل، فأي هدف تنموي يحققه؟",
+                options: [
+                    "الهدف 1",
+                    "الهدف 4",
+                    "الهدف 7",
+                    "الهدف 13"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 87,
+                question: "إذا تبرعت شركة بتمويل مشروع لتنقية المياه في قرية، فأي هدف تدعم؟",
+                options: [
+                    "الهدف 6",
+                    "الهدف 9",
+                    "الهدف 12",
+                    "الهدف 16"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 88,
+                question: "أي مما يلي يعتبر معوقاً للتطوع وليس حافزاً؟",
+                options: [
+                    "الرغبة في التعلم",
+                    "الخوف من الفشل",
+                    "تحقيق الذات",
+                    "الرغبة في التواصل"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 89,
+                question: "أي نوع من المسؤولية يختص بالعقوبات القانونية للجرائم؟",
+                options: [
+                    "المدنية",
+                    "الجنائية",
+                    "الأخلاقية",
+                    "الاجتماعية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 90,
+                question: "أي مرحلة من مراحل تطور المنظمات غير الحكومية تركز على التأثير في السياسات؟",
+                options: [
+                    "المرحلة الأولى",
+                    "المرحلة الثانية",
+                    "المرحلة الثالثة",
+                    "المرحلة الرابعة"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 91,
+                question: "إذا أعلنت شركة عن تقرير سنوي يوضح أثرها البيئي، فأي مبدأ من مبادئ المسؤولية الاجتماعية تتبناه؟",
+                options: [
+                    "السرية",
+                    "الشفافية والمساءلة",
+                    "الربح السريع",
+                    "الإهمال البيئي"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 92,
+                question: "أي من الدوافع التالية يعتبر دافعاً نفسياً للتطوع؟",
+                options: [
+                    "نيل الثواب الديني",
+                    "الشعور بالرضا عن النفس",
+                    "الحصول على ترقية وظيفية",
+                    "الالتزام القانوني"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 93,
+                question: "أي من هذه المؤسسات تعتبر من مؤسسات المجتمع المدني؟",
+                options: [
+                    "وزارة التربية والتعليم",
+                    "البنك المركزي",
+                    "جمعية صناع الحياة",
+                    "القوات المسلحة"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 94,
+                question: "أي من الأهداف التالية يركز على حماية النظم الإيكولوجية البحرية؟",
+                options: [
+                    "الهدف 13",
+                    "الهدف 14",
+                    "الهدف 15",
+                    "الهدف 16"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 95,
+                question: "أي من العبارات تعكس فكرة 'المأسسة' في المسؤولية الاجتماعية؟",
+                options: [
+                    "تبرعات عشوائية في المناسبات",
+                    "خطة استراتيجية منظمة",
+                    "تجاهل تقييم الأثر",
+                    "العمل الفردي غير المنسق"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 96,
+                question: "أي من هذه الأنشطة يعتبر عملاً تطوعياً مجتمعياً؟",
+                options: [
+                    "العمل في وظيفة حكومية بأجر",
+                    "فتح مشروع تجاري ربحي",
+                    "تنظيف حديقة عامة في عطلة",
+                    "الدراسة للحصول على شهادة"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 97,
+                question: "أي من الشروط لا يعتبر ضرورياً لتحقيق المسؤولية الأخلاقية؟",
+                options: [
+                    "حرية الإرادة",
+                    "الوعي الكامل",
+                    "الإكراه الخارجي",
+                    "الاختيار الشخصي"
+                ],
+                correctAnswer: 2
+            },
+            {
+                id: 98,
+                question: "أي من هذه العوامل يساهم في نجاح التنمية المستدامة؟",
+                options: [
+                    "الشراكة بين القطاعات",
+                    "العزلة الحكومية",
+                    "إهمال البيئة",
+                    "التركيز على الربح قصير الأجل"
+                ],
+                correctAnswer: 0
+            },
+            {
+                id: 99,
+                question: "أي من هذه العبارات صحيحة حول العمل التطوعي؟",
+                options: [
+                    "يقتصر على فئة عمرية واحدة",
+                    "يمكن أن يكون عبر الإنترنت",
+                    "يجب أن يكون بدوام كامل",
+                    "يتعارض مع الدراسة الجامعية"
+                ],
+                correctAnswer: 1
+            },
+            {
+                id: 100,
+                question: "ما الهدف الرئيسي من دراسة هذه الوحدة حسب ما يظهر من محتواها؟",
+                options: [
+                    "تحقيق الربح المادي",
+                    "تعزيز الوعي بالمسؤولية المجتمعية والتنمية المستدامة",
+                    "تعلم مهارات رياضية",
+                    "التحضير لامتحانات اللغة"
+                ],
+                correctAnswer: 1
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Process questions: shuffle options and update correct answer index
+        const processedQuestions = questionsData.map(question => {
+            // Create array of options with their indices
+            const optionsWithIndices = question.options.map((option, index) => ({
+                text: option,
+                originalIndex: index
+            }));
+            
+            // Shuffle the options
+            const shuffledOptions = shuffleArray([...optionsWithIndices]);
+            
+            // Find new index of correct answer
+            const newCorrectIndex = shuffledOptions.findIndex(
+                option => option.originalIndex === question.correctAnswer
+            );
+            
+            // Extract just the text for the shuffled options
+            const shuffledOptionTexts = shuffledOptions.map(option => option.text);
+            
+            return {
+                id: question.id,
+                question: question.question,
+                options: shuffledOptionTexts,
+                correctAnswer: newCorrectIndex,
+                originalCorrectAnswer: question.correctAnswer
+            };
+        });
+
+        // DOM Elements
+        const timerElement = document.getElementById('timer');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const questionsContainer = document.getElementById('questions-container');
+        const correctCountElement = document.getElementById('correct-count');
+        const incorrectCountElement = document.getElementById('incorrect-count');
+        const remainingCountElement = document.getElementById('remaining-count');
+        const resultSection = document.getElementById('result-section');
+        const finalScoreElement = document.getElementById('final-score');
+        const resultDetailsElement = document.getElementById('result-details');
+        const resultTimeElement = document.getElementById('result-time');
+        const restartBtn = document.getElementById('restart-btn');
+        const startBtn = document.getElementById('start-btn');
+
+        // Quiz State
+        let userAnswers = new Array(processedQuestions.length).fill(null);
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let startTime = null;
+        let timerInterval = null;
+        let isQuizStarted = false;
+        let isQuizFinished = false;
+
+        // Timer Functions
+        function startTimer() {
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            if (!startTime) return;
+            
+            const currentTime = new Date();
+            const elapsedTime = new Date(currentTime - startTime);
+            
+            const hours = String(elapsedTime.getUTCHours()).padStart(2, '0');
+            const minutes = String(elapsedTime.getUTCMinutes()).padStart(2, '0');
+            const seconds = String(elapsedTime.getUTCSeconds()).padStart(2, '0');
+            
+            timerElement.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function getElapsedTime() {
+            if (!startTime) return { hours: 0, minutes: 0, seconds: 0 };
+            
+            const currentTime = new Date();
+            const elapsedTime = new Date(currentTime - startTime);
+            
+            const hours = elapsedTime.getUTCHours();
+            const minutes = elapsedTime.getUTCMinutes();
+            const seconds = elapsedTime.getUTCSeconds();
+            
+            return { hours, minutes, seconds };
+        }
+
+        // Quiz Functions
+        function renderAllQuestions() {
+            questionsContainer.innerHTML = '';
+            
+            processedQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-item';
+                questionElement.id = `question-${index}`;
+                
+                const optionLetters = ['أ', 'ب', 'ج', 'د'];
+                
+                let optionsHTML = '';
+                question.options.forEach((option, optionIndex) => {
+                    const isSelected = userAnswers[index] === optionIndex;
+                    const isCorrect = optionIndex === question.correctAnswer;
+                    const isIncorrect = isSelected && !isCorrect;
+                    
+                    let optionClass = 'option';
+                    if (isSelected) {
+                        optionClass += ' selected';
+                        if (isCorrect) {
+                            optionClass += ' correct';
+                        } else if (isIncorrect) {
+                            optionClass += ' incorrect';
+                        }
+                    }
+                    
+                    if (isQuizStarted && userAnswers[index] !== null) {
+                        optionClass += ' disabled';
+                    }
+                    
+                    optionsHTML += `
+                        <div class="${optionClass}" data-index="${optionIndex}" data-question-index="${index}">
+                            <div class="option-letter">${optionLetters[optionIndex]}</div>
+                            <div class="option-text">${option}</div>
+                        </div>
+                    `;
+                });
+                
+                questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${question.id}</div>
+                        <div class="question-title">السؤال ${question.id}</div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionElement);
+            });
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+            
+            updateProgress();
+        }
+
+        function handleOptionClick(event) {
+            if (!isQuizStarted || isQuizFinished) return;
+            
+            const optionElement = event.currentTarget;
+            const questionIndex = parseInt(optionElement.dataset.questionIndex);
+            const optionIndex = parseInt(optionElement.dataset.index);
+            
+            // If already answered this question, don't allow change
+            if (userAnswers[questionIndex] !== null) return;
+            
+            // Set the answer
+            userAnswers[questionIndex] = optionIndex;
+            
+            const question = processedQuestions[questionIndex];
+            const isCorrect = optionIndex === question.correctAnswer;
+            
+            // Update statistics
+            if (isCorrect) {
+                correctAnswers++;
+                correctCountElement.textContent = correctAnswers;
+            } else {
+                incorrectAnswers++;
+                incorrectCountElement.textContent = incorrectAnswers;
+            }
+            
+            // Update remaining
+            const remaining = processedQuestions.length - (correctAnswers + incorrectAnswers);
+            remainingCountElement.textContent = remaining;
+            
+            // Update UI for this question
+            updateQuestionUI(questionIndex);
+            
+            // Update progress
+            updateProgress();
+            
+            // Check if quiz is finished
+            if (userAnswers.every(answer => answer !== null)) {
+                finishQuiz();
+            }
+        }
+
+        function updateQuestionUI(questionIndex) {
+            const question = processedQuestions[questionIndex];
+            const questionElement = document.getElementById(`question-${questionIndex}`);
+            const optionElements = questionElement.querySelectorAll('.option');
+            
+            optionElements.forEach((optionElement, optionIndex) => {
+                const isSelected = userAnswers[questionIndex] === optionIndex;
+                const isCorrect = optionIndex === question.correctAnswer;
+                
+                optionElement.classList.remove('selected', 'correct', 'incorrect');
+                optionElement.classList.add('disabled');
+                
+                if (isSelected) {
+                    optionElement.classList.add('selected');
+                    if (isCorrect) {
+                        optionElement.classList.add('correct');
+                    } else {
+                        optionElement.classList.add('incorrect');
+                    }
+                }
+                
+                // Highlight correct answer if user was wrong
+                if (!isSelected && isCorrect && userAnswers[questionIndex] !== null) {
+                    optionElement.classList.add('correct');
+                }
+            });
+        }
+
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const progressPercentage = (answeredCount / processedQuestions.length) * 100;
+            
+            progressFill.style.width = `${progressPercentage}%`;
+            progressText.textContent = `${Math.round(progressPercentage)}% مكتمل`;
+        }
+
+        function startQuiz() {
+            if (isQuizStarted) return;
+            
+            isQuizStarted = true;
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-play"></i><span>الامتحان جارٍ</span>';
+            startBtn.style.opacity = '0.7';
+            startBtn.style.cursor = 'not-allowed';
+            
+            // Start timer
+            timerElement.textContent = '00:00:00';
+            startTimer();
+            
+            // Enable all options
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('disabled');
+            });
+        }
+
+        function finishQuiz() {
+            isQuizFinished = true;
+            stopTimer();
+            
+            // Calculate final score
+            const scorePercentage = Math.round((correctAnswers / processedQuestions.length) * 100);
+            finalScoreElement.textContent = `${scorePercentage}%`;
+            
+            // Set result details
+            resultDetailsElement.textContent = `أجبت بشكل صحيح على ${correctAnswers} من أصل ${processedQuestions.length} سؤال`;
+            
+            // Set elapsed time
+            const elapsed = getElapsedTime();
+            let timeText = "الوقت المستغرق: ";
+            if (elapsed.hours > 0) timeText += `${elapsed.hours} ساعة و `;
+            if (elapsed.minutes > 0) timeText += `${elapsed.minutes} دقيقة و `;
+            timeText += `${elapsed.seconds} ثانية`;
+            
+            resultTimeElement.textContent = timeText;
+            
+            // Show result section
+            resultSection.classList.add('show');
+            
+            // Scroll to result
+            setTimeout(() => {
+                resultSection.scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+
+        function restartQuiz() {
+            // Reset state
+            userAnswers = new Array(processedQuestions.length).fill(null);
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            isQuizStarted = false;
+            isQuizFinished = false;
+            
+            // Reset UI
+            correctCountElement.textContent = '0';
+            incorrectCountElement.textContent = '0';
+            remainingCountElement.textContent = processedQuestions.length;
+            
+            // Hide result section
+            resultSection.classList.remove('show');
+            
+            // Reset timer
+            stopTimer();
+            timerElement.textContent = '00:00:00';
+            
+            // Reset start button
+            startBtn.disabled = false;
+            startBtn.innerHTML = '<i class="fas fa-play"></i><span>بدء الامتحان</span>';
+            startBtn.style.opacity = '1';
+            startBtn.style.cursor = 'pointer';
+            
+            // Re-process questions with new shuffling
+            const reProcessedQuestions = questionsData.map(question => {
+                // Create array of options with their indices
+                const optionsWithIndices = question.options.map((option, index) => ({
+                    text: option,
+                    originalIndex: index
+                }));
+                
+                // Shuffle the options
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                
+                // Find new index of correct answer
+                const newCorrectIndex = shuffledOptions.findIndex(
+                    option => option.originalIndex === question.correctAnswer
+                );
+                
+                // Extract just the text for the shuffled options
+                const shuffledOptionTexts = shuffledOptions.map(option => option.text);
+                
+                return {
+                    id: question.id,
+                    question: question.question,
+                    options: shuffledOptionTexts,
+                    correctAnswer: newCorrectIndex,
+                    originalCorrectAnswer: question.correctAnswer
+                };
+            });
+            
+            // Update processedQuestions
+            processedQuestions.length = 0;
+            processedQuestions.push(...reProcessedQuestions);
+            
+            // Re-render all questions
+            renderAllQuestions();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', startQuiz);
+        restartBtn.addEventListener('click', restartQuiz);
+
+        // Initialize Quiz
+        function initQuiz() {
+            renderAllQuestions();
+            remainingCountElement.textContent = processedQuestions.length;
+        }
+
+        // Start the quiz when page loads
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
